@@ -131,28 +131,26 @@ class AccountPaymentModeLayout(models.Model):
         payment_line = ""
         separator = self.separator or ""
         header_line = separator.join(
-            line._process_line(order) for line in self.header_line_ids
+            line._process_line(order)["result"] for line in self.header_line_ids
         )
         if header_line:
             payment_line += header_line + "\n"
         errors = set()
         count = len(order.payment_ids)
         for payment in order.payment_ids:
-            for line in self.line_ids:
-                result = line._process_line(order, payment)
-                payment_line += separator.join(result["result"])
-                if result["error"]:
-                    errors.add(result["error"])
+            results = [line._process_line(order, payment) for line in self.line_ids]
+            payment_line += separator.join(result["result"] for result in results)
+            errors.update(result["error"] for result in results if result["error"])
             count -= 1
             if count >= 1:
                 payment_line += "\n"
         if errors:
             raise UserError("\n".join(errors))
         footer_line = separator.join(
-            line._process_line(order) for line in self.footer_line_ids
+            line._process_line(order)["result"] for line in self.footer_line_ids
         )
         if footer_line:
-            payment_line += footer_line
+            payment_line += "\n" + footer_line
         file_name = safe_eval(self.print_file_name, {"order": order, "time": time})
         return (payment_line.encode("ascii"), file_name)
 
@@ -164,7 +162,7 @@ class AccountPaymentModeLayout(models.Model):
         :raises: ValidationError if the print_file_name field is invalid.
         """
         for rec in self.filtered("code"):
-            msg = test_python_expr(expr=rec.print_file_name.strip(), mode="exec")
+            msg = test_python_expr(expr=rec.print_file_name.strip())
             if msg:
                 raise ValidationError(msg)
 
