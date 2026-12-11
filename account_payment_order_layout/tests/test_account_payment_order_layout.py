@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 from odoo import Command
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 
 from odoo.addons.account_payment_order.tests.test_payment_order_outbound import (
@@ -85,3 +85,32 @@ class TestAccountPaymentOrderLayout(TestPaymentOrderOutboundBase):
         self.mode.layout_id = False
         order = self._get_open_order()
         self.assertEqual(order.generate_payment_file(), (False, False))
+
+    def test_header_and_footer_errors(self):
+        self.layout.header_line_ids.code = "error = 'Bad header'"
+        self.layout.footer_line_ids.code = "error = 'Bad footer'"
+        order = self._get_open_order()
+        with self.assertRaisesRegex(UserError, "Bad footer\nBad header"):
+            order.generate_payment_file()
+
+    def test_open2generated(self):
+        order = self._get_open_order()
+        action = order.open2generated()
+        attachment = self.env["ir.attachment"].browse(action["res_id"])
+        self.assertEqual(attachment.name, "payments.txt")
+        self.assertEqual(attachment.raw.content, b"   \n00115.00|Test P\n END")
+        self.assertEqual(order.state, "generated")
+
+    def test_non_ascii_value(self):
+        self.partner.name = "Peña"
+        order = self._get_open_order()
+        with self.assertRaisesRegex(UserError, "ASCII"):
+            order.generate_payment_file()
+
+    def test_print_file_name_constraint(self):
+        with self.assertRaises(ValidationError):
+            self.layout.print_file_name = "x = 1"
+
+    def test_infill_constraint(self):
+        with self.assertRaises(ValidationError):
+            self.layout.line_ids[0].infill = "00"

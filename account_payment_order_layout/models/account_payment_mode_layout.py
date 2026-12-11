@@ -17,9 +17,8 @@ class AccountPaymentModeLayout(models.Model):
         string="Printed File Name",
         translate=True,
         required=True,
-        help="This is the filename of the file going to download. Keep empty to not"
-        " change the filename. You can use a python expression with the 'order'"
-        " and 'time' variables.",
+        help="Name of the generated file. It is a python expression that can use"
+        " the 'order' and 'time' variables.",
         default="order.name + '.txt'",
     )
     company_id = fields.Many2one(
@@ -128,31 +127,36 @@ class AccountPaymentModeLayout(models.Model):
         :rtype: tuple
         """
         self.ensure_one()
-        payment_line = ""
         separator = self.separator or ""
-        header_line = separator.join(
-            line._process_line(order)["result"] for line in self.header_line_ids
-        )
-        if header_line:
-            payment_line += header_line + "\n"
         errors = set()
-        count = len(order.payment_ids)
-        for payment in order.payment_ids:
-            results = [line._process_line(order, payment) for line in self.line_ids]
-            payment_line += separator.join(result["result"] for result in results)
+
+        def build_row(lines, payment=False):
+            results = [line._process_line(order, payment) for line in lines]
             errors.update(result["error"] for result in results if result["error"])
-            count -= 1
-            if count >= 1:
-                payment_line += "\n"
+            return separator.join(result["result"] for result in results)
+
+        header_row = build_row(self.header_line_ids)
+        rows = [header_row] if header_row else []
+        rows += [build_row(self.line_ids, payment) for payment in order.payment_ids]
+        footer_row = build_row(self.footer_line_ids)
+        if footer_row:
+            rows.append(footer_row)
         if errors:
-            raise UserError("\n".join(errors))
-        footer_line = separator.join(
-            line._process_line(order)["result"] for line in self.footer_line_ids
-        )
-        if footer_line:
-            payment_line += "\n" + footer_line
+            raise UserError("\n".join(sorted(errors)))
+        payment_file = "\n".join(rows)
+        try:
+            payment_file = payment_file.encode("ascii")
+        except UnicodeEncodeError as error:
+            raise UserError(
+                self.env._(
+                    "The payment file only accepts ASCII characters, but it contains"
+                    " %(text)s. Remove or replace it in the layout %(layout)s.",
+                    text=error.object[error.start : error.end],
+                    layout=self.name,
+                )
+            ) from error
         file_name = safe_eval(self.print_file_name, {"order": order, "time": time})
-        return (payment_line.encode("ascii"), file_name)
+        return (payment_file, file_name)
 
     @api.constrains("print_file_name")
     def _check_print_file_name(self):
@@ -161,7 +165,7 @@ class AccountPaymentModeLayout(models.Model):
 
         :raises: ValidationError if the print_file_name field is invalid.
         """
-        for rec in self.filtered("code"):
+        for rec in self.filtered("print_file_name"):
             msg = test_python_expr(expr=rec.print_file_name.strip())
             if msg:
                 raise ValidationError(msg)
@@ -301,6 +305,18 @@ class AccountPaymentModeLayoutLine(models.Model):
         else:
             result = result.rjust(self.value_length, self.infill or " ")
         return result[: self.value_length]
+
+    @api.constrains("infill")
+    def _check_infill(self):
+        for rec in self:
+            if rec.infill and len(rec.infill) != 1:
+                raise ValidationError(
+                    self.env._(
+                        "The infill of the layout line %(name)s must be a single"
+                        " character.",
+                        name=rec.name,
+                    )
+                )
 
     @api.constrains("code")
     def _check_python_code(self):
