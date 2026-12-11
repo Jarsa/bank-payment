@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_account_payment_mode_layout,Full access on account.payment.mode.layout to Payment Manager,account.payment.mode.layout,account_payment_order.group_account_payment,crud,
+access_account_payment_mode_layout_line,Full access on account.payment.mode.layout_line to Payment Manager,account.payment.mode.layout.line,account_payment_order.group_account_payment,crud,
+account_payment_mode_layout_rule,Account Payment Mode Layout Rule,account.payment.mode.layout,,crud,"[('company_id', 'in', company_ids + [False])]"
