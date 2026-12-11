@@ -3,7 +3,7 @@
 
 {
     "name": "Account Payment Order Layout",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "Jarsa, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/bank-payment",
@@ -14,8 +14,7 @@
         "views/account_payment_mode_layout_views.xml",
         "views/account_payment_mode_layout_line_views.xml",
         "views/account_payment_mode_views.xml",
-        "security/ir.model.access.csv",
-        "security/ir_rule_data.xml",
+        "security/ir.access.csv",
     ],
     "demo": [],
     "installable": True,
