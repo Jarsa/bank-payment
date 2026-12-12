@@ -103,11 +103,27 @@ class TestAccountPaymentOrderLayout(TestPaymentOrderOutboundBase):
 
     def test_non_ascii_value(self):
         self.partner.name = "Peña"
+        self.layout.line_ids[0].code = "error = 'Missing data'"
         order = self._get_open_order()
-        with self.assertRaisesRegex(UserError, "ASCII"):
+        with self.assertRaises(UserError) as error:
+            order.generate_payment_file()
+        message = error.exception.args[0]
+        self.assertIn("Missing data", message)
+        self.assertIn(
+            f"{order.payment_ids.display_name}, column Partner: the payment file"
+            " only accepts ASCII characters, remove or replace ñ.",
+            message,
+        )
+
+    def test_non_ascii_separator(self):
+        self.layout.separator = "¦"
+        order = self._get_open_order()
+        with self.assertRaisesRegex(UserError, "must be an ASCII character"):
             order.generate_payment_file()
 
     def test_print_file_name_constraint(self):
+        # Valid statement but invalid expression: only fails in eval mode, the
+        # mode used to evaluate print_file_name.
         with self.assertRaises(ValidationError):
             self.layout.print_file_name = "x = 1"
 
