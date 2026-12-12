@@ -104,10 +104,11 @@ class TestPaymentOrderTierValidation(BaseCommon):
                 ],
             }
         )
+        po.draft2open()
         with self.assertRaises(ValidationError):
-            po.draft2open()
+            po.open2generated()
         po.request_validation()
         po.invalidate_recordset()
         po.with_user(self.test_user_1).validate_tier()
-        po.draft2open()
-        self.assertEqual(po.state, "open")
+        po.open2generated()
+        self.assertEqual(po.state, "generated")

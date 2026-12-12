@@ -7,7 +7,8 @@ from odoo import models
 class AccountPaymentOrder(models.Model):
     _name = "account.payment.order"
     _inherit = [_name, "tier.validation"]
-    _state_from = ["draft"]
-    _state_to = ["open"]
+    # Jarsa: validate before generating the payment file, not before confirming
+    _state_from = ["open"]
+    _state_to = ["generated"]
 
     _tier_validation_manual_config = False
