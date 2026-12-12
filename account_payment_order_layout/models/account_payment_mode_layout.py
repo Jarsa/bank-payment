@@ -133,8 +133,28 @@ class AccountPaymentModeLayout(models.Model):
         def build_row(lines, payment=False):
             results = [line._process_line(order, payment) for line in lines]
             errors.update(result["error"] for result in results if result["error"])
+            for line, result in zip(lines, results, strict=True):
+                non_ascii = "".join(c for c in result["result"] if not c.isascii())
+                if non_ascii:
+                    errors.add(
+                        self.env._(
+                            "%(record)s, column %(column)s: the payment file only"
+                            " accepts ASCII characters, remove or replace %(text)s.",
+                            record=(payment or order).display_name,
+                            column=line.name,
+                            text=non_ascii,
+                        )
+                    )
             return separator.join(result["result"] for result in results)
 
+        if not separator.isascii():
+            errors.add(
+                self.env._(
+                    "The separator of the layout %(layout)s must be an ASCII"
+                    " character.",
+                    layout=self.name,
+                )
+            )
         header_row = build_row(self.header_line_ids)
         rows = [header_row] if header_row else []
         rows += [build_row(self.line_ids, payment) for payment in order.payment_ids]
@@ -143,18 +163,7 @@ class AccountPaymentModeLayout(models.Model):
             rows.append(footer_row)
         if errors:
             raise UserError("\n".join(sorted(errors)))
-        payment_file = "\n".join(rows)
-        try:
-            payment_file = payment_file.encode("ascii")
-        except UnicodeEncodeError as error:
-            raise UserError(
-                self.env._(
-                    "The payment file only accepts ASCII characters, but it contains"
-                    " %(text)s. Remove or replace it in the layout %(layout)s.",
-                    text=error.object[error.start : error.end],
-                    layout=self.name,
-                )
-            ) from error
+        payment_file = "\n".join(rows).encode("ascii")
         file_name = safe_eval(self.print_file_name, {"order": order, "time": time})
         return (payment_file, file_name)
 
