@@ -16,14 +16,14 @@
                 <filter
                     name="needs_review"
                     string="Needs my Review"
-                    domain="[('reviewer_ids','in',uid), ('state', 'not in', ['open', 'cancel', 'generated', 'uploaded'])]"
+                    domain="[('reviewer_ids','in',uid), ('state', 'not in', ['uploaded', 'cancel'])]"
                     help="My Payment Orders to review"
                 />
                 <filter
                     name="tier_validated"
                     string="Validated"
                     domain="[('validation_status', '=', 'validated')]"
-                    help="Payment Orders validated and ready to be confirmed"
+                    help="Payment Orders validated and ready to generate the payment file"
                 />
             </filter>
         </field>

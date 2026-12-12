@@ -58,8 +58,8 @@ msgstr "Ordem de Pagamento"
 
 #. module: account_payment_order_tier_validation
 #: model_terms:ir.ui.view,arch_db:account_payment_order_tier_validation.account_payment_order_search_view
-msgid "Payment Orders validated and ready to be confirmed"
-msgstr "Ordens de Pagamento validadas e prontas para serem confirmadas"
+msgid "Payment Orders validated and ready to generate the payment file"
+msgstr ""
 
 #. module: account_payment_order_tier_validation
 #: model:ir.model.fields,field_description:account_payment_order_tier_validation.field_account_payment_order__rejected
