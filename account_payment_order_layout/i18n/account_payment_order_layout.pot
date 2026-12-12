@@ -1,0 +1,384 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_payment_order_layout
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 00:04+0000\n"
+"PO-Revision-Date: 2026-12-12 00:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: account_payment_order_layout
+#. odoo-python
+#: code:addons/account_payment_order_layout/models/account_payment_mode_layout.py:0
+msgid ""
+"%(record)s, column %(column)s: the payment file only accepts ASCII "
+"characters, remove or replace %(text)s."
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model,name:account_payment_order_layout.model_account_payment_mode_layout
+msgid "Account Payment Mode Layout"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model,name:account_payment_order_layout.model_account_payment_mode_layout_line
+msgid "Account Payment Mode Layout Line"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__active
+msgid "Active"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid "Advanced Configuration"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__alignment
+msgid "Alignment"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid "Available variables:"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,help:account_payment_order_layout.field_account_payment_mode_layout_line__infill
+msgid ""
+"Character that will be used to fill the value to the length, default is "
+"space"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,help:account_payment_order_layout.field_account_payment_mode_layout__separator
+msgid ""
+"Character that will be used to separate the values, default is no separator"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__characters_to_remove
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__characters_to_remove
+msgid "Characters To Remove"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,help:account_payment_order_layout.field_account_payment_mode_layout__characters_to_remove
+msgid "Characters that will be removed from all values"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,help:account_payment_order_layout.field_account_payment_mode_layout_line__characters_to_remove
+msgid "Characters that will be removed from the value"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.actions.act_window,help:account_payment_order_layout.account_payment_mode_layout_action
+msgid "Click to create a new payment mode layout."
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__code
+msgid "Code"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__company_id
+msgid "Company"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__create_uid
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__create_date
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__description
+msgid "Description"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode__display_name
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__display_name
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__display_name
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid "Dynamic Expression Generator"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_line_view_form
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_line_view_tree
+msgid "Enter Python code here."
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__expression
+msgid "Expression"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields.selection,name:account_payment_order_layout.selection__account_payment_mode_layout_line__usage__footer
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid "Footer"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__footer_line_ids
+msgid "Footer Lines"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields.selection,name:account_payment_order_layout.selection__account_payment_mode_layout_line__usage__header
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid "Header"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__header_line_ids
+msgid "Header Lines"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid "Help"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode__id
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__id
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__id
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_order__id
+msgid "ID"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__infill
+msgid "Infill"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__write_uid
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__write_date
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode__layout_id
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__layout_id
+msgid "Layout"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__line_ids
+msgid "Layout Lines"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields.selection,name:account_payment_order_layout.selection__account_payment_mode_layout_line__alignment__left
+msgid "Left"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__value_length
+msgid "Length"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields.selection,name:account_payment_order_layout.selection__account_payment_mode_layout_line__usage__line
+msgid "Line"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid "Lines"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,help:account_payment_order_layout.field_account_payment_mode_layout__footer_line_ids
+msgid "Lines that will be added to the footer of the file"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,help:account_payment_order_layout.field_account_payment_mode_layout__header_line_ids
+msgid "Lines that will be added to the header of the file"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__model_id
+msgid "Model"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__model_field_id
+msgid "Model Field"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__name
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__name
+msgid "Name"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,help:account_payment_order_layout.field_account_payment_mode_layout__print_file_name
+msgid ""
+"Name of the generated file. It is a python expression that can use the "
+"'order' and 'time' variables."
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.actions.act_window,name:account_payment_order_layout.account_payment_mode_layout_action
+#: model:ir.ui.menu,name:account_payment_order_layout.account_payment_mode_layout_menu
+msgid "Payment Mode Layout"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model,name:account_payment_order_layout.model_account_payment_mode
+msgid "Payment Modes"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model,name:account_payment_order_layout.model_account_payment_order
+msgid "Payment Order"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.actions.act_window,help:account_payment_order_layout.account_payment_mode_layout_action
+msgid ""
+"Payment mode layouts are used to define the layout of the payment\n"
+"                order file."
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__print_file_name
+msgid "Printed File Name"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__code
+msgid "Python Code"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields.selection,name:account_payment_order_layout.selection__account_payment_mode_layout_line__alignment__right
+msgid "Right"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__separator
+msgid "Separator"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__submodel_id
+msgid "Submodel"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout__submodel_field_id
+msgid "Submodel Field"
+msgstr ""
+
+#. module: account_payment_order_layout
+#. odoo-python
+#: code:addons/account_payment_order_layout/models/account_payment_mode_layout.py:0
+msgid "The infill of the layout line %(name)s must be a single character."
+msgstr ""
+
+#. module: account_payment_order_layout
+#. odoo-python
+#: code:addons/account_payment_order_layout/models/account_payment_mode_layout.py:0
+msgid "The separator of the layout %(layout)s must be an ASCII character."
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,field_description:account_payment_order_layout.field_account_payment_mode_layout_line__usage
+msgid "Usage"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid "UserError: Warning Exception to use with raise"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model:ir.model.fields,help:account_payment_order_layout.field_account_payment_mode_layout_line__code
+msgid ""
+"Write Python code that the action will execute. Some variables are available"
+" for use."
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid ""
+"You can assign a variable named 'error' to raise a warning if something goes wrong\n"
+"                                <br/>\n"
+"                                Example:\n"
+"                                <br/>\n"
+"                                error = 'Something went wrong'"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid ""
+"You must assign a value to a variable named 'result'\n"
+"                                <br/>\n"
+"                                Example:\n"
+"                                <br/>\n"
+"                                result = line.name"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid "line: record of the current payment line"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid ""
+"log: log(message, level='info'): logging function to record debug "
+"information in ir.logging table"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid "order: record of the current payment order"
+msgstr ""
+
+#. module: account_payment_order_layout
+#: model_terms:ir.ui.view,arch_db:account_payment_order_layout.account_payment_mode_layout_view_form
+msgid "time, datetime, dateutil: useful Python libraries"
+msgstr ""
