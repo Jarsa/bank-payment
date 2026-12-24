@@ -618,3 +618,25 @@ class TestAccountPaymentPartner(BaseCommon):
             ).with_company(self.env.ref("base.main_company").id)
         )
         self.assertEqual(move_form.payment_mode_id, payment_mode)
+
+    def test_unlink_or_reverse(self):
+        """As when unmatching: entries that can be deleted are not reversed"""
+        account = self.env["account.account"].search(
+            [
+                ("account_type", "=", "income"),
+                ("company_ids", "in", self.env.company.ids),
+            ],
+            limit=1,
+        )
+        move = self.move_model.create(
+            {
+                "move_type": "entry",
+                "line_ids": [
+                    Command.create({"account_id": account.id, "balance": balance})
+                    for balance in (100, -100)
+                ],
+            }
+        )
+        move.action_post()
+        move._unlink_or_reverse(default_values_list=[{"ref": "Reversal"}])
+        self.assertFalse(move.exists())
