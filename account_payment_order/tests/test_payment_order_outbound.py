@@ -251,8 +251,14 @@ class TestPaymentOrderOutbound(TestPaymentOrderOutboundBase):
         with self.assertRaises(UserError):
             payment_order.unlink()
 
+        payments = payment_order.payment_ids
+        self.assertEqual(payments.mapped("state"), ["paid"])
+        self.assertFalse(self.invoice.amount_residual)
+
         payment_order.action_uploaded_cancel()
         self.assertEqual(payment_order.state, "cancel")
+        self.assertEqual(payments.mapped("state"), ["canceled"])
+        self.assertEqual(self.invoice.amount_residual, self.invoice.amount_total)
         payment_order.cancel2draft()
         payment_order.unlink()
         self.assertEqual(len(self.env["account.payment.order"].search(self.domain)), 0)
