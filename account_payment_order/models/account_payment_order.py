@@ -11,7 +11,7 @@ from odoo.exceptions import UserError, ValidationError
 class AccountPaymentOrder(models.Model):
     _name = "account.payment.order"
     _description = "Payment Order"
-    _inherit = ["mail.thread", "mail.activity.mixin"]  # noqa: RUF012
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "id desc"
     _check_company_auto = True
 
@@ -251,7 +251,9 @@ class AccountPaymentOrder(models.Model):
 
     def action_cancel(self):
         # Unreconcile and cancel payments
-        self.payment_ids.filtered(lambda x: x.state == "posted").action_draft()
+        self.payment_ids.filtered(
+            lambda x: x.state not in ("draft", "canceled")
+        ).action_draft()
         self.payment_ids.filtered(lambda x: x.state == "draft").action_cancel()
         self.write({"state": "cancel"})
         return True
